@@ -1,0 +1,31 @@
+name: Bot Deals scraper
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deal-scraper
+  cancel-in-progress: false
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run deal scraper
+        env:
+          BOT_DEALS_PUBLISH_TOKEN: ${{ secrets.BOT_DEALS_PUBLISH_TOKEN }}
+        run: python3 scrape_deals.py
