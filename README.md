@@ -4,12 +4,12 @@ Public Android releases for the Bot Deals in-app updater.
 
 ## Latest release
 
-**Bot Deals By John v1.6.1** (`versionCode` 24)
+**Bot Deals By John v1.6.2** (`versionCode` 25)
 
 - Download: https://raw.githubusercontent.com/Johnboy71/bot-deal-s-releases/main/bot-deals.apk
-- SHA-256: `c3f0885569f995c4f7207ccc01987f2d203753db1386d08f7db4dbac885ee658`
+- SHA-256: `b4bf7d39039ab165c1635117aa76bad791557d382bec8c527052c17a5b8c456f`
 - Size: `14710398` bytes
 
 ### Release notes
 
-More transparent deal cards.
+Product thumbnails on deal cards.
