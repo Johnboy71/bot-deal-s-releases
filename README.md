@@ -4,12 +4,12 @@ Public Android releases for the Bot Deals in-app updater.
 
 ## Latest release
 
-**Bot Deals By John v1.5.1** (`versionCode` 21)
+**Bot Deals By John v1.5.2** (`versionCode` 22)
 
 - Download: https://raw.githubusercontent.com/Johnboy71/bot-deal-s-releases/main/bot-deals.apk
-- SHA-256: `95a9a5d9caaaa08f613abc5ffe718f151ca79389bbe68209962dc3277dc376cd`
-- Size: `14077398` bytes
+- SHA-256: `fe96584fe7c7b3ff055962b0a2304284faec7b77652b9309a3fe1fa8050c6d46`
+- Size: `14694014` bytes
 
 ### Release notes
 
-Rename tab to High-End Electronics.
+Add winking logo animation.
