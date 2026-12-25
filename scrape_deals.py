@@ -11,7 +11,7 @@ Sources (public, no API keys):
 Publishes to https://bot-deals.apps.grok.bot:
   POST /api/deals           high-end electronics >= 30% off (merged with existing feed)
   POST /api/flash-deals     Amazon Lightning / Limited-Time deals >= 30% off (merged)
-  POST /api/scan-heartbeat  always, {"storesScanned": 16}
+  POST /api/scan-heartbeat  always, {"storesScanned": 15}
 
 Auth token: env BOT_DEALS_PUBLISH_TOKEN, or (local only) publishToken in
 $BOT_DEALS_CONFIG (default /workspace/bot-deals/feed-config.json). Never printed.
@@ -265,7 +265,6 @@ STORE_DOMAINS = [
     ("staples.com", "Staples"),
     ("officedepot.com", "Office Depot"),
     ("gamestop.com", "GameStop"),
-    ("ebay.com", "eBay"),
     ("kohls.com", "Kohl's"),
     ("macys.com", "Macy's"),
 ]
@@ -276,7 +275,7 @@ STORE_NAMES = {
     "target": "Target", "costco": "Costco", "sam's club": "Sam's Club", "sams club": "Sam's Club",
     "bj's": "BJ's Wholesale", "bj's wholesale": "BJ's Wholesale", "bj's wholesale club": "BJ's Wholesale",
     "crutchfield": "Crutchfield", "staples": "Staples", "office depot": "Office Depot",
-    "officedepot": "Office Depot", "gamestop": "GameStop", "ebay": "eBay", "kohl's": "Kohl's",
+    "officedepot": "Office Depot", "gamestop": "GameStop", "kohl's": "Kohl's",
     "kohls": "Kohl's", "macy's": "Macy's", "macys": "Macy's",
 }
 
@@ -304,6 +303,12 @@ def store_from_name(name):
     return None
 
 
+def is_ebay_deal(d):
+    store = (d.get("store") or "").strip().lower()
+    url = (d.get("url") or "").lower()
+    return store == "ebay" or "ebay.com" in url
+
+
 TRACKING_PARAMS = re.compile(
     r"^(tag|ref|ref_|linkCode|creative|camp|ascsubtag|irgwc|afsrc|irclickid|loc|mpid|acampid|"
     r"utm_\w+|clickid|aff\w*|sid|cjevent|cjdata|ranMID|ranEAID|ranSiteID|mkcid|mkrid|siteid|"
@@ -327,10 +332,6 @@ def canonical_url(url):
         m = re.search(r"/ip/(?:[^/]+/)?(\d+)", p.path)
         if m:
             return "https://www.walmart.com/ip/" + m.group(1)
-    if store == "eBay":
-        m = re.search(r"/itm/(?:[^/]+/)?(\d+)", p.path)
-        if m:
-            return "https://www.ebay.com/itm/" + m.group(1)
     if store == "Best Buy":
         m = re.search(r"/sku/(\d+)", p.path)
         if m:
@@ -855,8 +856,7 @@ def scrape_slickdeals(feeds, max_threads=30):
             return None
         # store URL: look for a direct product link in the thread
         store_url = None
-        for pat in [r"https?://(?:www\.)?ebay\.com/itm/(?:[^\"/\s]+/)?\d+",
-                    r"https?://(?:www\.)?amazon\.com/(?:[^\"/\s]+/)?(?:dp|gp/product)/[A-Z0-9]{10}",
+        for pat in [r"https?://(?:www\.)?amazon\.com/(?:[^\"/\s]+/)?(?:dp|gp/product)/[A-Z0-9]{10}",
                     r"https?://(?:www\.)?bestbuy\.com/(?:site|product)/[^\"\s<>]+",
                     r"https?://(?:www\.)?walmart\.com/ip/[^\"\s<>]+",
                     r"https?://(?:www\.)?target\.com/p/[^\"\s<>]+",
@@ -1123,9 +1123,14 @@ def main():
     log("Bot Deals scraper start", now, "(dry-run)" if args.dry_run else "")
 
     # 1. existing feeds
-    existing_deals = api_get("/api/deals").get("deals", [])
+    existing_deals_raw = api_get("/api/deals").get("deals", [])
+    existing_deals = [d for d in existing_deals_raw if not is_ebay_deal(d)]
+    ebay_removed = len(existing_deals) != len(existing_deals_raw)
     existing_flash = api_get("/api/flash-deals").get("deals", [])
     log("Existing feed: %d high-end deals, %d flash deals" % (len(existing_deals), len(existing_flash)))
+    if ebay_removed:
+        log("Dropped %d existing eBay deal(s) from the high-end feed." % (
+            len(existing_deals_raw) - len(existing_deals)))
 
     # 2. sources in parallel
     results = {}
@@ -1168,6 +1173,7 @@ def main():
 
     # 3. high-end merge
     merged, added, updated, skipped, nqual = build_high_end(all_cands, existing_deals, now)
+    merged = [d for d in merged if not is_ebay_deal(d)]
     log("High-end qualifying candidates: %d | new: %d | price drops on existing: %d | skipped: %d" % (
         nqual, len(added), len(updated), len(skipped)))
     for d in added:
@@ -1194,7 +1200,7 @@ def main():
         log("ERROR: BOT_DEALS_PUBLISH_TOKEN is not set; cannot publish.")
         return 2
     rc = 0
-    if added or updated:
+    if added or updated or ebay_removed:
         st, resp = api_post("/api/deals", {"deals": merged}, token)
         log("POST /api/deals -> %s (feed now %s)" % (st, len(resp.get("deals", [])) if isinstance(resp, dict) else "?"))
         rc |= 0 if st == 200 else 1
@@ -1206,7 +1212,7 @@ def main():
         rc |= 0 if st == 200 else 1
     else:
         log("Flash feed unchanged or Amazon unavailable; /api/flash-deals not posted.")
-    st, resp = api_post("/api/scan-heartbeat", {"storesScanned": 16}, token)
+    st, resp = api_post("/api/scan-heartbeat", {"storesScanned": 15}, token)
     log("POST /api/scan-heartbeat -> %s %s" % (st, json.dumps(resp)[:200] if resp else ""))
     rc |= 0 if st == 200 else 1
     return rc
