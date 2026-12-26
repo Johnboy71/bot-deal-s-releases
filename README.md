@@ -4,12 +4,12 @@ Public Android releases for the Bot Deals in-app updater.
 
 ## Latest release
 
-**Bot Deals By John v1.6.12** (`versionCode` 35)
+**Bot Deals By John v1.6.13** (`versionCode` 36)
 
 - Download: https://raw.githubusercontent.com/Johnboy71/bot-deal-s-releases/main/bot-deals.apk
-- SHA-256: `ff1dd733cb760a0a33e4be984bbda4736d74bd894064c357483a7d1a928c74f2`
+- SHA-256: `9f89a75b7c31321c0c9174ba6c03e38383fc24c28e6ec1e6895c1715d3059480`
 - Size: `15173570` bytes
 
 ### Release notes
 
-Added Share button on search results and auto-open in the Amazon Shopping app with affiliate tracking.
+Automatically clears both search boxes and live search results when tapping High-End Electronics or Amazon Flash Deals.
