@@ -4,12 +4,12 @@ Public Android releases for the Bot Deals in-app updater.
 
 ## Latest release
 
-**Bot Deals By John v1.6.8** (`versionCode` 31)
+**Bot Deals By John v1.6.9** (`versionCode` 32)
 
 - Download: https://raw.githubusercontent.com/Johnboy71/bot-deal-s-releases/main/bot-deals.apk
-- SHA-256: `b5b346407cdb27d417cda33e4dd41a38a8c675559acba7ef8a8ff69c080753c6`
-- Size: `15157158` bytes
+- SHA-256: `43c4c429ce015824b144f7ea7dcf1d381ec02b407cd3a707932f09ca8fa9c91a`
+- Size: `15173542` bytes
 
 ### Release notes
 
-Cleaner Shop Any Store pill UI and full-screen in-app WebView search results browser.
+Native in-app All Stores product-card search powered by `/api/live-search`.
