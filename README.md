@@ -4,12 +4,12 @@ Public Android releases for the Bot Deals in-app updater.
 
 ## Latest release
 
-**Bot Deals By John v1.6.11** (`versionCode` 34)
+**Bot Deals By John v1.6.12** (`versionCode` 35)
 
 - Download: https://raw.githubusercontent.com/Johnboy71/bot-deal-s-releases/main/bot-deals.apk
-- SHA-256: `a44066c6f60dce3184175c20253ce7e6ea12e241bd6ada5c8420cdfa5a18ad52`
-- Size: `15173534` bytes
+- SHA-256: `ff1dd733cb760a0a33e4be984bbda4736d74bd894064c357483a7d1a928c74f2`
+- Size: `15173570` bytes
 
 ### Release notes
 
-Removed Kohl's and Macy's from monitored stores and search chips (13 stores).
+Added Share button on search results and auto-open in the Amazon Shopping app with affiliate tracking.
