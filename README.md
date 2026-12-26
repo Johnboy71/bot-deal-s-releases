@@ -1,15 +1,11 @@
-# Bot Deals By John
+# PriceZap
 
-Public Android releases for the Bot Deals in-app updater.
+Public Android releases for the PriceZap in-app updater.
 
 ## Latest release
 
-**Bot Deals By John v1.6.14** (`versionCode` 37)
+**PriceZap v1.7.0** (`versionCode` 38)
 
 - Download: https://raw.githubusercontent.com/Johnboy71/bot-deal-s-releases/main/bot-deals.apk
-- SHA-256: `1c494649e45433394c9f9e2d476f53482ee27b3a1a6ea33764b20b75e463117f`
-- Size: `15173570` bytes
-
-### Release notes
-
-Added full-width Share button under Open on [Store] on every High-End Electronics and Amazon Flash Deals card.
+- SHA-256: `f41049673d882434a7aa2769d2ed44fc509feaf120f335037edd69dacc50aa57`
+- Size: `15405706` bytes
