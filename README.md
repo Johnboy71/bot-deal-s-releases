@@ -4,12 +4,12 @@ Public Android releases for the Bot Deals in-app updater.
 
 ## Latest release
 
-**Bot Deals By John v1.6.10** (`versionCode` 33)
+**Bot Deals By John v1.6.11** (`versionCode` 34)
 
 - Download: https://raw.githubusercontent.com/Johnboy71/bot-deal-s-releases/main/bot-deals.apk
-- SHA-256: `3507372c6a55890512b70ee5acbf4509230ef259238fbbf5cf799bddbda9d0db`
+- SHA-256: `a44066c6f60dce3184175c20253ce7e6ea12e241bd6ada5c8420cdfa5a18ad52`
 - Size: `15173534` bytes
 
 ### Release notes
 
-Animated glowing High-End Electronics & Amazon Flash Deals tabs with live deal counts and shimmer effects.
+Removed Kohl's and Macy's from monitored stores and search chips (13 stores).
