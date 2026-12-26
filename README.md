@@ -4,8 +4,12 @@ Public Android releases for the PriceZap in-app updater.
 
 ## Latest release
 
-**PriceZap v1.7.1** (`versionCode` 39)
+**PriceZap v1.7.2** (`versionCode` 40)
 
 - Download: https://raw.githubusercontent.com/Johnboy71/bot-deal-s-releases/main/bot-deals.apk
-- SHA-256: `a1af4f2006e5c2ff7fe952bbbb500275da7f30ca960c9b07a8202b2e85d67bef`
-- Size: `15405710` bytes
+- SHA-256: `effd58050ed30cec2fac6d7b50adf8b3dfac96d1c0d751a09d72ebb5cd56e68b`
+- Size: `15405706` bytes
+
+### Release notes
+
+Fix Android ANR freeze.
