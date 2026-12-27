@@ -4,12 +4,12 @@ Public Android releases for the PriceZap in-app updater.
 
 ## Latest release
 
-**PriceZap v1.7.5** (`versionCode` 43)
+**PriceZap v1.7.6** (`versionCode` 44)
 
 - Download: https://raw.githubusercontent.com/Johnboy71/bot-deal-s-releases/main/bot-deals.apk
-- SHA-256: `829b33cc5c49fbaf2fba196af440e5883554d4bf2880719bf089342ae51a7a32`
-- Size: `15405706` bytes
+- SHA-256: `380c9833164b0d5cdeb6ca0956c57bcc3f11660b2dc924372f518ab37f4f01a2`
+- Size: `15405710` bytes
 
 ### Release notes
 
-10 stores.
+11 stores (Woot! + Abt Electronics, removed GameStop).
