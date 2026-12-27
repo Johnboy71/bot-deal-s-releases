@@ -4,12 +4,12 @@ Public Android releases for the PriceZap in-app updater.
 
 ## Latest release
 
-**PriceZap v1.7.10** (`versionCode` 48)
+**PriceZap v1.7.11** (`versionCode` 49)
 
 - Download: https://raw.githubusercontent.com/Johnboy71/bot-deal-s-releases/main/bot-deals.apk
-- SHA-256: `0bd6676d0af0dd30b348eb70dc96424a5278478c1d733c6e30addeab2832fb85`
-- Size: `15405702` bytes
+- SHA-256: `e95fe515bce2434265c9f5ac3dedd28f76b7d012deb601ae4da24c09520c25e3`
+- Size: `17519590` bytes
 
 ### Release notes
 
-Fix v1.7.9 launch crash.
+Transparent animated PriceZap logo.
