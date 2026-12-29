@@ -4,8 +4,8 @@ Public Android releases for the PriceZap in-app updater.
 
 ## Latest release
 
-**PriceZap v1.7.21** (`versionCode` 59)
+**PriceZap v1.7.22** (`versionCode` 60)
 
 - Download: https://raw.githubusercontent.com/Johnboy71/bot-deal-s-releases/main/bot-deals.apk
-- SHA-256: `def9e4be00abe3e3305d65b79d7218fb9d9bae95566baa6825a803ea544001e0`
+- SHA-256: `bd8da982d52301d51c7a074968cc68b0856830d2cd27ea46b27dbd1ae817344a`
 - Size: `17650662` bytes
